@@ -1,0 +1,80 @@
+factory method
+
+import java.util.Scanner;
+public class ReadProduct{
+
+    public static void main(String []args)
+    {
+        Scanner sc=new Scanner(System.in);
+        // System.out.println("enter");
+        int n=Integer.parseInt(sc.next());
+       if(n<=0){
+        System.out.println("Error Invalid Input");
+        System.exit(0);
+       }
+        for(int i=1;i<=n;i++){
+            
+            
+            Product prod=Product.createProductObject(sc);
+            System.out.println(prod);
+        }
+        
+    }
+}
+class Product{
+    private int id;
+    private String name;
+    private double price;
+    private int quantity;
+
+    Product(int id,String name,double price,int quantity){
+        this.id=id;
+        this.name=name;
+        this.price=price;
+        this.quantity=quantity;
+    }
+    public static Product createProductObject(Scanner sc){
+
+        //   Scanner sc = new Scanner(System.in);
+        //   int id=Integer.parseInt(sc.nextLine());
+        //   String name=sc.nextLine();
+        //   double price=Double.parseDouble(sc.nextLine());
+        //   int qty=Integer.parseInt(sc.nextLine());
+        int id=Integer.parseInt(sc.next());
+            String name=sc.next();
+            double price=Double.parseDouble(sc.next());
+            int qty=Integer.parseInt(sc.next());
+            
+          return new Product(id,name,price,qty);
+         
+
+
+    }
+    public double calculateTotalAmount(){
+
+      double totalPrice=price*quantity;
+      double discount=0.0;
+      if(totalPrice>1000){
+        discount=0.10;
+
+      }
+      else if(totalPrice>=500 && totalPrice<1000)
+      {
+        discount = 0.05;
+      }
+      else {
+        discount =0.0;
+      }
+
+        totalPrice=totalPrice-(totalPrice*discount);
+      return totalPrice;
+
+    }
+    public String toString(){
+      
+       return "Product{id="+id+", name='"+name+"', price="+price+", quantity="+quantity+", totalAmount="+calculateTotalAmount()+"}";
+
+
+    }
+    
+}

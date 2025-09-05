@@ -1,0 +1,131 @@
+Assignment- 1
+--------------
+Write a Java program that defines a calculation of two numbers with method overloading to perform arithmetic operations. 
+Implement the followings :
+
+Coding Requirements :
+---------------------
+Take a BLC class Calculator 
+
+Methods [Access Modifier is public]
+-----------------------------------
+
+add(int num1, int num2): Returns the sum of two integers.
+
+add(double num1, double num2): Returns the sum of two doubles.
+
+multiply(int num1, int num2): Returns the product of two integers.
+
+multiply(double num1, double num2): Returns the product of two doubles.
+
+Take an ELC class, ArithmeticOperation with main method, create an instance of Calculator class and demonstrate the use of 
+each method by performing calculations with different types of arguments (integers and doubles).
+
+Test Cases 01 :    
+------------------
+Sum of two integer is :36
+Sum of two double is :37.57
+...........................
+Multiplication of two integer is :72
+Multiplication of two double is :6.60
+
+Assignment  02:
+---------------
+
+Write a Java program that defines a ShapeCalculator class with method overloading to calculate the area of geometric shapes. 
+Implement the following methods:
+
+Coding Requirements :
+---------------------
+Take a BLC class ShapeCalculator 
+
+Methods [Access Modifier is public]
+-----------------------------------
+
+calculateArea(int side): Returns the area of a square (side * side).
+
+calculateArea(int length, int width): Returns the area of a rectangle (length * width).
+
+calculateArea(double radius): Returns the area of a circle (PI * radius * radius).
+
+Take an ELC class Overload with main method to work with above requirement. 
+
+Test Cases -1 :
+-------------------
+Area of the Square :81
+Area of the Rectangle :120
+Area of the Circle is 32.15:
+
+Assignment 03 :
+---------------
+Create a class to print an integer and a character with two methods having the same name but different sequence of the integer and the character parameters.
+
+For example, if the parameters of the first method are of the form (int n, char c), then that of the second method will be of the form (char c, int n).
+
+Expected Output:
+
+int=66 char=A
+
+int=67 char=D
+
+
+Assignment 04 :
+----------------
+You are working as a Java developer in a software company. Your team is developing a utility class that needs to display various types of user data (such as age, weight, username, gender, account balance, etc.). To maintain clean code and avoid method name duplication, your team decides to use the concept of Method Overloading.
+
+You are assigned to implement a DataTypePrinter class that should handle and print values of different data types like int, float, double, char, boolean, String, long, short, and byte using the same method name printData.
+
+Coding Requirement :
+---------------------
+Take a BLC class DataTypePrinter.
+
+In this class take various methods to print different kind of data using method overloading concept.
+
+Methods :
+---------
+1) Name of the Method : printData()
+      Access modifier : public
+          Return type : void
+	Argument type : byte type
+
+2) Name of the Method : printData()
+      Access modifier : public
+          Return type : void
+	Argument type : short type
+
+3) Name of the Method : printData()
+      Access modifier : public
+          Return type : void
+	Argument type : int type
+
+4) Name of the Method : printData()
+      Access modifier : public
+          Return type : void
+	Argument type : long type
+
+5) Name of the Method : printData()
+      Access modifier : public
+          Return type : void
+	Argument type : float type
+
+6) Name of the Method : printData()
+      Access modifier : public
+          Return type : void
+	Argument type : double type
+
+7) Name of the Method : printData()
+      Access modifier : public
+          Return type : void
+	Argument type : char type
+
+8) Name of the Method : printData()
+      Access modifier : public
+          Return type : void
+	Argument type : boolean type
+
+9) Name of the Method : printData()
+      Access modifier : public
+          Return type : void
+	Argument type : String type
+
+Take an ELC class OverloadDemo which contains a main method, Create the Object for DataTypePrinter class to print all different kinds of data by using Method Overloading. 

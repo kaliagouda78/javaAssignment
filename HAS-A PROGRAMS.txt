@@ -1,0 +1,243 @@
+Assignment-1 
+
+Title :- Car Has An Engine
+
+Objective :-
+------------
+Create a Car class that contains an Engine object as a composition. The Engine class should store details about the engine, while the Car class should include details about the car along with validation checks for numeric values.
+
+|------------------------|
+|Create the Engine Class |
+|------------------------|
+
+A class to represent an engine with a model and capacity attributes.
+
+variable Declarations :-
+-------------------------
+private String model; 		—> Stores the model of the engine.
+private int engineCapacity; 	—> Stores the capacity of the engine (must be positive).
+
+Constructor Declaration :-
+---------------------------
+public Engine(String model, int engineCapacity) -> Initializes the engine model and capacity.
+
+Note:-
+------
+If engineCapacity <= 0, print "Error Invalid Input" and terminate object creation.
+
+Getter Methods :-
+------------------
+-> public String getModel()
+-> public int getEngineCapacity()
+Returns model and capacity.
+
+toString() method :-
+--------------------
+@Override 
+public String toString() -> Returns a string representation of the engine in the format :-  
+
+Engine Model: [model], Engine Capacity: [capacity]cc
+
+|----------------------|
+| Create the Car Class |
+|----------------------|
+
+A class to represent a car that contains an engine.
+
+variable Declarations :-
+-------------------------
+private String make; 	—> Stores the car's make.
+private String model; 	—> Stores the car's model.
+private int year; 	—> Stores the car's manufacturing year (must be positive).
+private Engine engine; 	—> Stores the engine object.
+
+Constructor Declaration :-
+---------------------------
+public Car(String make, String model, int year) -> Initializes make, model, and year.
+
+Use composition to create Engine object.
+
+Note :-
+-------
+If year <= 0, print "Error Invalid Input" and terminate object creation.
+
+toString() method :-
+--------------------
+@Override 
+public String toString() -> Returns a string representation of the car in the format :- 
+
+Car Make: [make], Model: [model], Year: [year], Engine Model: [engine model], Engine Capacity: [engine capacity]cc
+
+|----------------------|
+| Create TestCar Class |
+|----------------------|
+
+A class to test the functionality of the Car and Engine classes.
+
+main() method :-
+----------------
+-> Create an Engine object.
+-> Create a Car object that includes the engine.
+-> Display the car’s information.
+
+Conditions :-
+-------------
+If any numeric value (engineCapacity or year) is zero or negative, print "Error Invalid Input".
+If an invalid value is found, object creation should be terminated, and no further processing should happen.
+
+Test Cases :-
+-------------
+
+Valid Test Case 1 :- Proper Input
+--------------------
+Input :-
+--------
+Engine engine = new Engine("V6 Hybrid", 3000);
+Car car = new Car("Toyota", "Camry", 2023, engine);
+
+Output :-
+----------
+Car Make: Toyota, Model: Camry, Year: 2023, Engine Model: V6 Hybrid, Engine Capacity: 3000cc
+
+Valid Test Case 2 :- Different Valid Inputs
+--------------------
+Input :-
+--------
+Engine engine = new Engine("Turbo X", 2000);
+Car car = new Car("Honda", "Civic", 2021, engine);
+
+Output :-
+---------
+Car Make: Honda, Model: Civic, Year: 2021, Engine Model: Turbo X, Engine Capacity: 2000cc
+
+Invalid Test Case 1 :- Engine Capacity is Zero
+----------------------
+Input :-
+--------
+Engine engine = new Engine("V8", 0);
+Car car = new Car("Ford", "Mustang", 2022, engine);
+
+Output :-
+----------
+Error Invalid Input
+
+Invalid Test Case 2 :- Car Year is Negative
+----------------------
+Input :-
+--------
+Engine engine = new Engine("V8 Supercharged", 5000);
+Car car = new Car("Chevrolet", "Corvette", -2019, engine);
+
+Output :-
+----------
+Error Invalid Input
+
+--------------------------------------------------------------------------------------------
+Assignment 02 :
+----------------
+Title :- Customer and Orders Management
+
+Task Description :-
+-------------------
+Create a program that manages customers and their orders using Aggregation.
+
+|---------------|
+|Order Class :- |
+|---------------|
+
+A class to represent an order with details like order ID, product name, and price.
+
+variables Declarations :-
+------------------------
+private String orderId; 	-> Stores the order ID
+private String itemName; 	-> Stores the name of the product ordered
+private double price; 		-> Stores the price of the product
+
+Constructor Declaration :-
+---------------------------
+-> public Order(String orderId, String itemName, double price) A constructor to initialize the order ID, item name, and price.
+
+getter() Methods Declaration :-
+--------------------------------
+-> public String getOrderId();
+-> public String getProductName();
+-> public double getPrice();
+
+toString() Method Declaration :-
+---------------------------------
+@Override
+public String toString();
+A method to return a string representation of the order.
+
+|-----------------|
+| Customer Class  |
+|-----------------|
+
+A class to represent a customer with details 
+
+variable Declarations :-
+------------------------
+-> private String name; // Stores the customer's name
+-> private String email; // Stores the customer's email
+-> private String address; //Stroes the customer's address
+-> private long mobileNo; //Stroes the customer's mobile number
+-> private Order order; // Stores the order object
+
+Constructor Declaration :-
+---------------------------
+->Take a parameterized constructor to initialize all the fields.
+
+toString Method Declaration :-
+------------------------------
+@Override
+public String toString();
+A method to return a string representation of the customer, including order details.
+
+|----------------|
+| Zomoto   Class |
+|----------------|
+
+Create a Zomoto class with the following tasks:
+
+-> Create a main method.
+-> Create an Order object.
+-> Create a Customer object that includes the Order.
+-> Display the customer information.
+
+Condition :-
+------------
+If any numeric value (like price) is zero or negative, print:
+"Error: Invalid Input"
+
+Test Cases
+----------
+Valid Test Cases
+-----------------
+Test Case 1 :-  Valid Order and Customer
+--------------
+Order order = new Order("123456", "Laptop", 1200.50);
+Customer customer = new Customer("James", "james@example.com", order);
+
+Expected Output :-
+------------------
+Customer{name='James', email='james@example.com', order=Order{orderId='123456', productName='Laptop', price=1200.5}}
+
+Invalid Test Cases
+------------------
+Test Case 2 :- Negative Price
+--------------
+Order order = new Order("789012", "Phone", -500.00);
+Customer customer = new Customer("Emma", "emma@example.com", order);
+
+Expected Output :-
+------------------
+Error: Invalid Input
+
+Test Case 3 :-  Zero Price
+--------------
+Order order = new Order("345678", "Tablet", 0.00);
+Customer customer = new Customer("Michael", "michael@example.com", order);
+
+Expected Output :-
+------------------
+Error: Invalid Input

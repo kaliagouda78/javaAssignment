@@ -1,0 +1,443 @@
+
+Q1)
+public class a19
+{
+       public static void main(String[] argv) //error
+       {
+              System.out.println(doStuff());
+       }
+       static boolean doStuff() 
+       {
+              for (int x = 0; x < 5; x++) 
+              {
+                     System.out.println("in for loop");
+                     return true;
+              }
+        //  return true;
+       }
+    
+}
+
+
+------------------------------------------------------------------------
+Q2)
+
+public class Animal 
+{
+       String name;
+       Animal(String name) 
+       {
+              this.name = name;
+       }
+       Animal() 
+       {
+              this(makeRandomName()); //i 
+       }
+       String makeRandomName() 
+       {
+              String name = "i";
+              return name;
+       }
+       public static void main (String [] args) 
+       {
+              Animal a = new Animal();
+              System.out.println(a.name); //
+              Animal b = new Animal("Zeus");
+              System.out.println(b.name);//
+       }
+}
+-----------------------------------------------------------------------
+Q3)
+
+public class Animal1 
+{
+       String name;
+       Animal1(String name) 
+       {
+              this.name = name;
+       }
+       Animal1() 
+       {
+              this(makeRandomName());
+       }
+       static String makeRandomName() 
+       {
+              String name = "i";
+              return name;
+       }
+       public static void main (String [] args) //i , mouse
+       {
+              Animal1 a = new Animal1();
+              System.out.println(a.name);
+              Animal1 b = new Animal1("Mouse");
+              System.out.println(b.name);
+       }
+}
+------------------------------------------------------------------------
+Q4)
+
+class Animal 
+{
+ }
+class Horse extends Animal
+ { 
+ }
+class q30
+{
+      public void doStuff(Animal a) 
+      {
+           System.out.println("In the Animal version");  //In the animal version , In the Horse version
+      }
+      public void doStuff(Horse h) 
+      {
+           System.out.println("In the Horse version");
+      }
+      public static void main (String [] args) 
+      {
+            q30 q = new q30();
+            Animal ob1 = new Animal();
+            Horse ob2 = new Horse();
+            q.doStuff(ob1);
+            q.doStuff(ob2);
+     }
+}
+-----------------------------------------------------------------------
+Q5)
+class Animal { }
+class Horse extends Animal { }
+class q31
+{
+      public void doStuff(Animal a) 
+      {
+           System.out.println("In the Animal version");   //In the animal version , In the Animal Version
+
+      }
+      public void doStuff(Horse h) 
+      {
+           System.out.println("In the Horse version");
+      }
+      public static void main (String [] args) 
+      {
+            q31 q = new q31();
+            Animal ob1 = new Animal();
+            Animal ob2 = new Horse();
+            q.doStuff(ob1);
+            q.doStuff(ob2);
+     }
+}
+----------------------------------------------------------------------
+Q6)
+public class q32 
+{
+       public static void main(String[] argv) 
+       {
+              System.out.println(calc(1, 2)); //int 3, float 3.3
+              System.out.println(calc(1.1F, 2.2F));
+       }
+       public static int calc(int a, int b) 
+       {
+              System.out.println("int");
+              return a + b;
+       }
+       public static float calc(float a, float b)  //
+       {
+              System.out.println("float");
+              return a + b;
+       }
+}
+----------------------------------------------------------------------
+Q7)
+
+public class q33 
+{
+      public static void main(String[] argv) 
+      {
+            System.out.println();
+      }
+      public static int calc(int a, int b)  // both parameters are same
+      {
+           System.out.println("int");
+           return a + b;
+      }
+      public static float calc(int c, int d) 
+      {
+           System.out.println("float");
+           return (float) c + d;
+      }
+}
+----------------------------------------------------------------------
+Q8)
+
+public class q35 
+{
+       public static void main(String[] argv) 
+       {
+               calc(1, 1);
+              
+       }
+       public static void calc(int i, float f)     //error ambiguous issue
+       {
+               System.out.println("public void calc(int i, float f)");
+       }
+       public static void calc(float f, int i) 
+       {
+               System.out.println("public void calc(float f, int i)");
+       }
+}
+----------------------------------------------------------------------
+Q9)
+
+public class q36 
+{
+        public static void main(String[] argv) 
+        {
+               MySubclass my = new MySubclass();
+               my.calc(1);
+               my.calc(1.1F);
+        }
+}
+class MyClass 
+{
+        public void calc(int i) 
+        {
+                System.out.println("public void calc(int i)");   //error
+        }
+}
+class MySubclass extends MyClass 
+{
+         public void calc(int f) 
+         {
+                 System.out.println("public void calc(int f)");
+         }
+}
+----------------------------------------------------------------------
+Q10)
+
+public class q37 
+{
+       public static void main(String[] argv) 
+       {
+             MyClass sub = new MySubclass();
+             sub.calc(1, 2);
+             sub.calc(1.1F, 1.0F);
+       }
+}
+class MyClass 
+{
+        public void calc(int i, int j) 
+        {
+              System.out.println("public void calc(int i, int j) from MyClass");//"public void calc(int i, int j) from MySubclass",public void calc(float f, float f) from MyClass
+        }
+        public void calc(float f, float f1) 
+        {
+               System.out.println("public void calc(float f, float f) from MyClass");  
+        }
+}
+class MySubclass extends MyClass 
+{
+        public void calc(int i, int j) 
+        {
+                System.out.println("public void calc(int i, int j) from MySubclass");
+        }
+}
+----------------------------------------------------------------------
+Q11)
+
+public class q42
+{
+      public static void main(String[] argv)  //
+      {
+            a("a");
+            a("a", "b");
+            a("a", "b", "c");
+      }
+      static void a(String... string) 
+      {
+         System.out.println(string);//Arrays.toString(string)
+      }
+}
+----------------------------------------------------------------------
+Q12)
+
+public class Test 
+{
+  	static int c;
+    public Test(int c)
+	{
+		Test.c = c;
+	}
+    
+	public static void main(String [] args) // 0 , 100
+	{
+		System.out.println(Test.c);
+		Test t1  = new Test(100);
+		System.out.println(Test.c);
+	}
+}  
+---------------------------------------------------------------------
+Q13)
+
+class A
+{
+ 
+}
+ 
+class B extends A
+{
+ 
+}
+ 
+class C extends B
+{
+ 
+}
+ 
+public class Test
+{
+    static void overloadedMethod(A a)
+    {
+        System.out.println("ONE");
+    }
+ 
+    static void overloadedMethod(B b)
+    {
+        System.out.println("TWO");
+    }
+ 
+    static void overloadedMethod(Object obj)
+    {
+        System.out.println("THREE");
+    }
+ 
+    public static void main(String[] args) // two
+    {
+        C c = new C();
+ 
+        overloadedMethod(c);
+    }
+}
+---------------------------------------------------------------------
+Q14)
+
+public class q57
+{
+        public static void main(String args[]) //
+        {
+                char A = '\u0005' ;
+                if( A == 0x0005L ) 
+                {
+                       System.out.println("Equal");// equal
+                }
+                else 
+                {
+                       System.out.println("Not Equal");
+                }
+        }
+}
+-------------------------------------------------------------------  ---
+Q15)
+
+class Alpha
+{
+	public final static int MAX_VALUE = 10; 
+
+	static
+	{
+		System.out.println("Static Block");
+	}
+}
+public class Test
+{
+    public static void main(String[] args) 
+    {
+      System.out.println(Alpha.MAX_VALUE); //10
+    }
+}
+---------------------------------------------------------------------
+Q16)
+
+class Alpha
+{
+	public final static int MAX_VALUE = m1(); 
+
+	static
+	{
+		System.out.println("Static Block");
+	}
+
+	public static int m1()
+	{
+		return 100;
+	}
+}
+public class Test
+{
+    public static void main(String[] args) //Static block ,100
+    {
+      System.out.println(Alpha.MAX_VALUE);
+    }
+}
+---------------------------------------------------------------------
+Q17) 
+
+Which of the following is true about method overloading?
+
+A. Methods must have different names.
+B. Methods must have the same return type.
+C. Methods must have the same name but different parameter lists. 
+D. Methods must be in different classes.
+
+
+answer : C. Methods must have the same name but different parameter lists. 
+
+---------------------------------------------------------------------
+Q18)
+
+Method overloading is an example of:
+
+A. Runtime polymorphism
+B. Compile-time polymorphism
+C. Encapsulation
+D. Inheritance
+
+
+Answer : B. Compile-time polymorphism
+-----------------------------------------------------------------------
+Q19)
+
+Which of the following scenarios can be used to overload a method?
+
+A. Changing the return type only
+B. Changing the access modifier only
+C. Changing the number or types of parameters
+D. Changing the method name
+
+Answer : C. Changing the number or types of parameters
+
+
+----------------------------------------------------------------------
+Q20) In the class Test, Is method is properly Overloaded.
+
+public class Test
+{
+    int method(int i, int d)
+    {
+        return i+d;
+    }
+ 
+    static int method(int i, double d)  
+    {
+        return (int)(i+d);
+    }
+ 
+    double method(double i, int d)
+    {
+        return i+d;
+    }
+ 
+    static double method(double i, double d)  //perfect overloading method
+    {
+        return i+d;
+    }
+}
+----------------------------------------------------------------------

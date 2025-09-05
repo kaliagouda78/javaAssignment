@@ -1,0 +1,82 @@
+
+
+import java.util.Scanner;
+public class Hirerchi
+{
+    public static void main(String [] args)
+    {
+         Scanner sc = new Scanner(System.in);
+         int id = Integer.parseInt(sc.next());
+         String name=sc.next();
+         double salary=Double.parseDouble(sc.next());
+         if(salary<0)
+         {
+            System.out.println("Error Invalid Input");
+            System.exit(0);
+         }
+//         double providentFund=Double.parseDouble(sc.next());
+         Permanent p = new Permanent(id,name,salary);
+         System.out.println(p);
+         p.netSalary();
+
+
+
+         int contractId=Integer.parseInt(sc.next());
+         String contactName=sc.next();
+         double contractSalary=Double.parseDouble(sc.next());
+         int duration=Integer.parseInt(sc.next());
+        ContractEmployee c= new ContractEmployee(contractId,contactName,contractSalary,duration);
+         System.out.println(c);
+         sc.close();
+    }
+}
+class Employees{
+    protected int employeeId;
+    protected String employeeName;
+    protected double Salary;
+
+    public Employees(int employeeId,String employeeName,double Salary)
+    {
+        super();
+        this.employeeId=employeeId;
+        this.employeeName=employeeName;
+        this.Salary=Salary;
+    }
+
+}
+class Permanent extends Employees
+{
+    protected double providentFund;
+    public Permanent(int employeeId,String employeeName,double Salary)
+    {
+        super(employeeId,employeeName,Salary);
+        this.providentFund=calculateProvident();
+    }
+    public double calculateProvident()
+    {
+        return Salary*12/100;
+    }
+    public void netSalary()
+    {
+      double net = Salary+providentFund;
+      System.out.println("Net Salary: "+net);
+    }
+    public String toString()
+    {
+        return "PermanentEmployee [employeeId="+this.employeeId+", employeeName="+this.employeeName+", employeeSalary="+this.Salary+", providentfund="+this.providentFund+"]";
+    }
+
+}
+class ContractEmployee extends Employees{
+    protected int contractDuration;
+    public ContractEmployee(int id,String name,double Salary,int contractDuration)
+    {
+        super(id,name,Salary);
+        this.contractDuration= contractDuration;
+    }
+    public String toString()
+    {
+        return "ContractEmployee [employeeId="+this.employeeId+", employeeName="+this.employeeName+", employeeSalary="+this.Salary+", contractDuration="+this. contractDuration+"]";
+    }
+}
+
